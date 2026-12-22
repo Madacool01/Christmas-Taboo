@@ -16,17 +16,7 @@ __CSS__
 <div class="grain" aria-hidden="true"></div>
 <main class="view game-view" id="gameView">
   <header class="game-topbar">
-    <button class="brand" id="brandBtn" type="button" aria-label="Start a new game">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><path d="M16 2.5c1.3 8.4 5.1 12.2 13.5 13.5C21.1 17.3 17.3 21.1 16 29.5 14.7 21.1 10.9 17.3 2.5 16 10.9 14.7 14.7 10.9 16 2.5Z"/></svg>
-      </span>
-      <span class="brand-text">Yule Can't Say That</span>
-    </button>
     <div class="nav-actions">
-      <button class="nav-text-btn" id="howBtn" type="button" aria-label="How to play">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.2a2.4 2.4 0 1 1 3.7 2c-.8.6-1.4 1.1-1.4 2.1"/><path d="M12 16.8h.01"/></svg>
-        <span>How to play</span>
-      </button>
       <button class="nav-icon-btn" id="soundBtn" type="button" aria-label="Mute sound" aria-pressed="true" title="Sound">
         <svg class="icon sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4Z"/><path d="M15.5 9a4.3 4.3 0 0 1 0 6"/><path d="M18 6.5a7.7 7.7 0 0 1 0 11"/></svg>
         <svg class="icon sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
@@ -247,67 +237,13 @@ __CSS__
             <p class="preview-word">Krampus</p>
             <p class="preview-forbidden-label">Forbidden words</p>
             <ul class="preview-words">
-              <li>December</li><li>horns</li><li>scare</li><li>evil</li>
+              <li>December</li><li>Horns</li><li>Scare</li><li>Evil</li>
             </ul>
           </div>
           <p class="preview-note" id="previewModeLine">Classic Taboo: one describes, the team guesses.</p>
         </aside>
       </div>
     </form>
-  </div>
-</dialog>
-
-<dialog class="modal" id="howDialog" aria-labelledby="howTitle">
-  <div class="modal-panel how-panel">
-    <button class="modal-close" id="howClose" type="button" aria-label="Close rules">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-    <div class="modal-head">
-      <p class="modal-kicker">Two ways to play</p>
-      <h2 class="modal-title" id="howTitle">How to play</h2>
-      <p class="modal-sub">Keep the card away from the guesser. Describe, mime, sing, or point. Never say the answer, any part of it, or a red word.</p>
-    </div>
-    <div class="how-grid">
-      <article class="how-card">
-        <span class="how-number" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 3.5v-14.5Z"/><path d="M8.5 10h7M8.5 12.8h4.5"/></svg>
-        </span>
-        <h3>Classic Taboo</h3>
-        <p>One person sees the card and describes the word. Their team guesses. The describer may not say the answer, any part of it, or a red word.</p>
-      </article>
-      <article class="how-card">
-        <span class="how-number" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.5-4.7 5.5-4.7s5 1.7 5.5 4.7"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 14.6c1.7.5 2.8 2 3.1 4.4"/></svg>
-        </span>
-        <h3>Team Guess</h3>
-        <p>One person stands up and looks away. The rest of the team explains the word. Nobody on the team may say the answer, any part of it, or a red word. The guesser may say anything.</p>
-      </article>
-    </div>
-    <div class="how-score">
-      <div class="how-score-row">
-        <span class="how-badge badge-got">Got it +1</span>
-        <p>Your team guessed the word. Add one point.</p>
-      </div>
-      <div class="how-score-row">
-        <span class="how-badge badge-taboo">Taboo!</span>
-        <p>Someone said a banned word. The card is lost and moves on.</p>
-      </div>
-      <div class="how-score-row">
-        <span class="how-badge badge-skip">Skip</span>
-        <p>Move on with no point. That card can come back later.</p>
-      </div>
-    </div>
-    <div class="how-keys">
-      <p class="field-label">Keyboard shortcuts</p>
-      <div class="key-grid">
-        <span><kbd>Space</kbd> Start or pause the timer</span>
-        <span><kbd>←</kbd> <kbd>→</kbd> Previous or next card</span>
-        <span><kbd>G</kbd> Got it</span>
-        <span><kbd>T</kbd> Taboo</span>
-        <span><kbd>S</kbd> Skip</span>
-        <span><kbd>Esc</kbd> Close a menu</span>
-      </div>
-    </div>
   </div>
 </dialog>
 
@@ -354,20 +290,6 @@ __CSS__
         </button>
         <button class="btn btn-glass btn-lg" id="changeSetupBtn" type="button">Change setup</button>
       </div>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="modal" id="quitDialog" aria-labelledby="quitTitle">
-  <div class="modal-panel quit-panel">
-    <div class="modal-head">
-      <p class="modal-kicker">Hold on</p>
-      <h2 class="modal-title" id="quitTitle">Start a new game?</h2>
-      <p class="modal-sub">Your scores and the current turn will be lost.</p>
-    </div>
-    <div class="quit-actions">
-      <button class="btn btn-gold btn-lg" id="quitKeep" type="button">Keep playing</button>
-      <button class="btn btn-ghost btn-lg" id="quitLeave" type="button">New game</button>
     </div>
   </div>
 </dialog>

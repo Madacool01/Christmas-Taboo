@@ -18,6 +18,11 @@
       .replace(/'/g, '&#39;');
   }
 
+  function cap(value) {
+    const text = String(value);
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
   /* ------------------------------------------------------------------
      100 cards. Each card: one familiar word and four tempting bans.
      ------------------------------------------------------------------ */
@@ -230,8 +235,6 @@
   /* ------------------------------------------------------------------ Elements */
   const html = document.documentElement;
   const body = document.body;
-  const brandBtn = $('#brandBtn');
-  const howBtn = $('#howBtn');
   const soundBtn = $('#soundBtn');
   const fsBtn = $('#fsBtn');
 
@@ -282,8 +285,6 @@
   const teamFields = $$('.team-field');
   const teamInputs = $$('.team-name-input');
 
-  const howDialog = $('#howDialog');
-  const howClose = $('#howClose');
   const roundDialog = $('#roundDialog');
   const roundTitle = $('#roundTitle');
   const roundSub = $('#roundSub');
@@ -304,10 +305,6 @@
   const playAgainBtn = $('#playAgainBtn');
   const changeSetupBtn = $('#changeSetupBtn');
   const confettiLayer = $('#confettiLayer');
-
-  const quitDialog = $('#quitDialog');
-  const quitKeep = $('#quitKeep');
-  const quitLeave = $('#quitLeave');
 
   /* ------------------------------------------------------------------ Helpers */
   function modeLabel(mode) {
@@ -537,7 +534,7 @@
     cardWord.textContent = card.w;
     cardWord.className = 'card-word ' + wordSizeClass(card.w);
     forbiddenList.innerHTML = card.f.map(function (word) {
-      return '<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>' + esc(word) + '</span></li>';
+      return '<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>' + esc(cap(word)) + '</span></li>';
     }).join('');
     cardCount.textContent = 'Card ' + (state.index + 1) + ' of ' + state.deck.length;
     const used = card.status !== null;
@@ -1018,23 +1015,10 @@
     Sound.click();
   }
 
-  /* ------------------------------------------------------------------ View switching */
-  function openHow() {
-    if (timer.running) pauseTimer();
-    if (anyOpenDialog()) return;
-    openModal(howDialog, howClose);
-  }
-
   /* ------------------------------------------------------------------ Modal wiring */
   setupClose.addEventListener('click', function () { if (state.settings) closeModal(setupDialog); });
-  howClose.addEventListener('click', function () { closeModal(howDialog); });
   setupDialog.addEventListener('click', function (event) {
     if (event.target === setupDialog && state.settings) closeModal(setupDialog);
-  });
-  [howDialog, quitDialog].forEach(function (dialog) {
-    dialog.addEventListener('click', function (event) {
-      if (event.target === dialog) closeModal(dialog);
-    });
   });
   setupDialog.addEventListener('cancel', function (event) {
     if (!state.settings) event.preventDefault();
@@ -1114,22 +1098,7 @@
     openSetup(mode);
   });
 
-  quitKeep.addEventListener('click', function () { closeModal(quitDialog); });
-  quitLeave.addEventListener('click', function () {
-    const mode = state.settings ? state.settings.mode : setup.mode;
-    closeModal(quitDialog);
-    openSetup(mode);
-  });
-
   /* ------------------------------------------------------------------ Global controls */
-  brandBtn.addEventListener('click', function () {
-    if (anyOpenDialog()) return;
-    if (timer.running) pauseTimer();
-    if (anyOpenDialog()) return;
-    openModal(quitDialog, quitKeep);
-  });
-  howBtn.addEventListener('click', openHow);
-
   soundBtn.addEventListener('click', function () {
     Sound.toggle();
     updateSoundUI();
