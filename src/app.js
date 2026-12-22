@@ -664,12 +664,17 @@
   }
 
   /* ------------------------------------------------------------------ Scoring + turns */
+  let lastMarkAt = 0;
+
   function canActOnCard() {
     return canBrowse() && !anyOpenDialog() && getCard() && getCard().status === null;
   }
 
   function markCard(result) {
     if (!canActOnCard()) return;
+    const now = performance.now();
+    if (now - lastMarkAt < 220) return;
+    lastMarkAt = now;
     const card = getCard();
     const team = state.teams[state.currentTeam];
     if (!card || !team) return;
