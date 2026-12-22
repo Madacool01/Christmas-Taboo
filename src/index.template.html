@@ -10,15 +10,13 @@
 __CSS__
 </style>
 </head>
-<body data-view="home">
-<a class="skip-link" href="#homeMain">Skip to content</a>
+<body data-view="game">
 <div class="ambient" aria-hidden="true"></div>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
-
-<header class="site-header">
-  <nav class="nav-glass" aria-label="Main navigation">
-    <button class="brand" id="brandBtn" type="button" aria-label="Yule Can't Say That — home">
+<main class="view game-view" id="gameView">
+  <header class="game-topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="Start a new game">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32"><path d="M16 2.5c1.3 8.4 5.1 12.2 13.5 13.5C21.1 17.3 17.3 21.1 16 29.5 14.7 21.1 10.9 17.3 2.5 16 10.9 14.7 14.7 10.9 16 2.5Z"/></svg>
       </span>
@@ -38,165 +36,8 @@ __CSS__
         <svg class="icon fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h4.5V4M20 8.5h-4.5V4M4 15.5h4.5V20M20 15.5h-4.5V20"/></svg>
       </button>
     </div>
-  </nav>
-</header>
+  </header>
 
-<div class="view home-view" id="homeView">
-  <main id="homeMain">
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="hero-kicker">The last lesson, sorted.</p>
-        <h1 class="hero-title max-w-6xl" id="heroTitle">
-          <span class="hl-line">Christmas,</span>
-          <span class="hl-line">minus the <span class="inline-photo" aria-hidden="true"></span></span>
-          <span class="hl-line"><span class="hl-soft">obvious</span> words.</span>
-        </h1>
-        <p class="hero-lead">A fast, loud Christmas guessing game for the whole class. Everyone knows the words. The trick is describing them without saying the ones that are banned.</p>
-        <div class="hero-cta-row">
-          <button class="btn btn-cream btn-lg" type="button" data-open-setup="classic">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3.5v-14.5Z"/><path d="M8.5 10h7M8.5 12.8h4.5"/></svg>
-            <span>Classic Taboo</span>
-            <svg class="icon btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <button class="btn btn-glass btn-lg" type="button" data-open-setup="team">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.5-4.7 5.5-4.7s5 1.7 5.5 4.7"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 14.6c1.7.5 2.8 2 3.1 4.4"/></svg>
-            <span>Team Guess</span>
-            <svg class="icon btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="hero-art">
-        <figure class="hero-photo">
-          <img src="__IMG_ALPINE__" alt="A snowy alpine village at dusk with wooden chalets and warm Christmas market lights" width="1500" height="1200">
-          <figcaption>Somewhere in the Alps, 4 p.m.</figcaption>
-        </figure>
-        <div class="sample-carousel" role="group" aria-roledescription="carousel" aria-label="Sample taboo cards">
-          <div class="sample-stage" id="sampleStage"></div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" id="sampleDots"></div>
-            <div class="carousel-arrows">
-              <button class="carousel-arrow" id="samplePrev" type="button" aria-label="Previous sample card">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-              </button>
-              <button class="carousel-arrow" id="sampleNext" type="button" aria-label="Next sample card">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack"></div>
-    </div>
-
-    <section class="modes-section" id="modes" aria-labelledby="modesTitle">
-      <div class="section-heading">
-        <h2 id="modesTitle">Pick your kind of <span class="accent-gold">chaos.</span></h2>
-        <p>Same deck. Same banned words. Choose who does the talking.</p>
-      </div>
-
-      <div class="mode-bento">
-        <button class="bento-card bento-classic" type="button" data-open-setup="classic">
-          <img class="bento-bg" src="__IMG_TABLE__" alt="" aria-hidden="true" loading="lazy">
-          <span class="bento-icon" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 3.5v-14.5Z"/><path d="M8.5 10h7M8.5 12.8h4.5"/></svg>
-          </span>
-          <span class="bento-content">
-            <span class="bento-title">Classic Taboo</span>
-            <p class="bento-copy">One person describes. The rest of the team guesses. No answer words, no parts of the answer, and no red words.</p>
-            <span class="bento-link">Play this way
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </span>
-        </button>
-
-        <button class="bento-card bento-team" type="button" data-open-setup="team">
-          <span class="bento-icon" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.5-4.7 5.5-4.7s5 1.7 5.5 4.7"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 14.6c1.7.5 2.8 2 3.1 4.4"/></svg>
-          </span>
-          <span class="bento-content">
-            <span class="bento-title">Team Guess</span>
-            <p class="bento-copy">One guesser stands up. The whole team explains. More voices, more slips, more chaos.</p>
-            <span class="bento-link">Play this way
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </span>
-        </button>
-
-        <article class="bento-card bento-timer">
-          <div class="bento-tile-head">
-            <span class="bento-mini-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.3l2.8 1.7M9.5 3h5M12 3v2.5"/></svg>
-            </span>
-            <span>Timer</span>
-          </div>
-          <div class="bento-tile-body">
-            <div class="bento-stat"><strong>30–180</strong><span>seconds</span></div>
-            <p class="bento-tile-copy">Set the pace for every turn.</p>
-          </div>
-        </article>
-
-        <article class="bento-card bento-deck">
-          <div class="bento-tile-head">
-            <span class="bento-mini-icon" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24"><rect x="7" y="4" width="11" height="15" rx="2"/><path d="M4.5 7.5v10.2A2.3 2.3 0 0 0 6.8 20h7.2"/></svg>
-            </span>
-            <span>Deck</span>
-          </div>
-          <div class="bento-tile-body">
-            <div class="bento-stat"><strong>100</strong><span>cards</span></div>
-            <p class="bento-tile-copy">Four tempting words banned on each.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="story-section" id="story" aria-labelledby="storyTitle">
-      <div class="story-copy">
-        <h2 id="storyTitle">Everyone knows the word.<span class="accent-gold">Nobody can say it.</span></h2>
-        <p class="scrub-text" id="scrubText" data-text="Every card gives you a word everyone knows and four words you will want to say. Describe it. Mime it. Sing it. Point at your shoes. Just keep the obvious words locked away until the timer runs out.">Every card gives you a word everyone knows and four words you will want to say. Describe it. Mime it. Sing it. Point at your shoes. Just keep the obvious words locked away until the timer runs out.</p>
-      </div>
-      <div class="story-visual">
-        <figure class="media-frame frame-a" data-media>
-          <img src="__IMG_TABLE__" alt="Gingerbread cookies, a warm drink and a candle on a festive table" width="1100" height="1100" loading="lazy">
-          <div class="media-shade" aria-hidden="true"></div>
-          <figcaption>From the deck:<strong>Christmas cookies</strong></figcaption>
-        </figure>
-        <figure class="media-frame frame-b" data-media>
-          <img src="__IMG_SKI__" alt="A red cable car above a snowy alpine valley with a skier below" width="900" height="1100" loading="lazy">
-          <div class="media-shade" aria-hidden="true"></div>
-          <figcaption>From the deck:<strong>Ski lift</strong></figcaption>
-        </figure>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-cta">
-      <p class="footer-kicker">Four teams. One deck. Zero mercy.</p>
-      <h2>Your turn.</h2>
-      <p>Grab a team, pick a mode, and let the last lesson get pleasantly loud.</p>
-      <button class="btn btn-gold btn-xl" type="button" data-open-setup="classic">
-        <span>Deal the cards</span>
-        <svg class="icon btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-    <div class="footer-bar">
-      <span class="footer-brand">Yule Can't Say That</span>
-      <div class="footer-links">
-        <a href="#modes">Modes</a>
-        <a href="#story">The idea</a>
-        <button type="button" data-open-how>How to play</button>
-      </div>
-      <span>Made for the last lesson before the holidays.</span>
-    </div>
-  </footer>
-</div>
-
-<main class="view game-view" id="gameView" hidden>
   <div class="game-shell">
     <header class="game-hud">
       <div class="turn-info">
@@ -511,10 +352,7 @@ __CSS__
           <span>Play again</span>
           <svg class="icon btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
-        <div class="summary-secondary">
-          <button class="btn btn-glass btn-lg" id="changeSetupBtn" type="button">Change setup</button>
-          <button class="btn btn-ghost btn-lg" id="summaryHomeBtn" type="button">Back home</button>
-        </div>
+        <button class="btn btn-glass btn-lg" id="changeSetupBtn" type="button">Change setup</button>
       </div>
     </div>
   </div>
@@ -524,21 +362,18 @@ __CSS__
   <div class="modal-panel quit-panel">
     <div class="modal-head">
       <p class="modal-kicker">Hold on</p>
-      <h2 class="modal-title" id="quitTitle">Leave this game?</h2>
+      <h2 class="modal-title" id="quitTitle">Start a new game?</h2>
       <p class="modal-sub">Your scores and the current turn will be lost.</p>
     </div>
     <div class="quit-actions">
       <button class="btn btn-gold btn-lg" id="quitKeep" type="button">Keep playing</button>
-      <button class="btn btn-ghost btn-lg" id="quitLeave" type="button">Leave game</button>
+      <button class="btn btn-ghost btn-lg" id="quitLeave" type="button">New game</button>
     </div>
   </div>
 </dialog>
 
 <script>
 __GSAP__
-</script>
-<script>
-__SCROLLTRIGGER__
 </script>
 <script>
 __JS__

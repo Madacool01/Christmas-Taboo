@@ -2,8 +2,6 @@
   'use strict';
 
   const gsap = window.gsap;
-  const ScrollTrigger = window.ScrollTrigger;
-  if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -126,12 +124,8 @@
     { w: 'Wrapping paper', f: ['presents', 'tape', 'tear', 'Christmas'] }
   ];
 
-  const MARQUEE_WORDS = ['Krampus', 'Sachertorte', 'Silent Night', 'Christkind', 'Snowman', 'Kaiserschmarrn', 'Grinch', 'Lebkuchen', 'Ski lift', 'Kinderpunsch', 'Nikolo', 'Frozen'];
-  const SAMPLE_WORDS = ['Krampus', 'Silent Night', 'Christmas market', 'Kaiserschmarrn', 'Grinch'];
-
   /* ------------------------------------------------------------------ State */
   const state = {
-    view: 'home',
     teams: [],
     currentTeam: 0,
     deck: [],
@@ -162,9 +156,9 @@
     lastTickSec: 60
   };
 
-  let homeScrollY = 0;
   let toastTween = null;
   let toastTimer = 0;
+  let setupLaunched = false;
 
   /* ------------------------------------------------------------------ Sound */
   const Sound = (function () {
@@ -236,18 +230,10 @@
   /* ------------------------------------------------------------------ Elements */
   const html = document.documentElement;
   const body = document.body;
-  const homeView = $('#homeView');
-  const gameView = $('#gameView');
   const brandBtn = $('#brandBtn');
   const howBtn = $('#howBtn');
   const soundBtn = $('#soundBtn');
   const fsBtn = $('#fsBtn');
-  const sampleStage = $('#sampleStage');
-  const sampleDots = $('#sampleDots');
-  const samplePrev = $('#samplePrev');
-  const sampleNext = $('#sampleNext');
-  const marqueeTrack = $('#marqueeTrack');
-  const scrubText = $('#scrubText');
 
   const turnDot = $('#turnDot');
   const turnTeamName = $('#turnTeamName');
@@ -317,7 +303,6 @@
   const summaryList = $('#summaryList');
   const playAgainBtn = $('#playAgainBtn');
   const changeSetupBtn = $('#changeSetupBtn');
-  const summaryHomeBtn = $('#summaryHomeBtn');
   const confettiLayer = $('#confettiLayer');
 
   const quitDialog = $('#quitDialog');
@@ -384,8 +369,7 @@
   }
 
   function syncBodyLock() {
-    const locked = anyOpenDialog() || body.dataset.view === 'game';
-    html.classList.toggle('is-locked', locked);
+    html.classList.toggle('is-locked', anyOpenDialog());
   }
 
   function openModal(dialog, focusTarget) {
@@ -406,64 +390,6 @@
   function closeModal(dialog) {
     if (dialog && dialog.open) dialog.close();
     syncBodyLock();
-  }
-
-  /* ------------------------------------------------------------------ Carousel + marquee */
-  const sampleCards = SAMPLE_WORDS.map(function (word) {
-    return CARDS.find(function (card) { return card.w === word; });
-  }).filter(Boolean);
-  let sampleIndex = 0;
-
-  function buildSamples() {
-    const star = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5c1.3 8.4 5.1 12.2 13.5 13.5C21.1 17.3 17.3 21.1 16 29.5 14.7 21.1 10.9 17.3 2.5 16 10.9 14.7 14.7 10.9 16 2.5Z"/></svg>';
-    sampleStage.innerHTML = sampleCards.map(function (card, i) {
-      return '<article class="sample-slide" data-sample="' + i + '" data-pos="x">' +
-        '<div class="sample-top"><span>' + star + ' From the deck</span><span>Taboo</span></div>' +
-        '<p class="sample-word">' + esc(card.w) + '</p>' +
-        '<div class="sample-forbidden">' + card.f.map(function (word) { return '<span>' + esc(word) + '</span>'; }).join('') + '</div>' +
-        '</article>';
-    }).join('');
-    sampleDots.innerHTML = sampleCards.map(function (card, i) {
-      return '<button class="carousel-dot" type="button" data-dot="' + i + '" aria-label="Show sample card: ' + esc(card.w) + '"></button>';
-    }).join('');
-    renderSamples();
-  }
-
-  function renderSamples() {
-    const total = sampleCards.length;
-    $$('.sample-slide', sampleStage).forEach(function (slide, i) {
-      const rel = ((i - sampleIndex) % total + total) % total;
-      let pos = 'x';
-      if (rel === 0) pos = '0';
-      else if (rel === 1) pos = '1';
-      else if (rel === total - 1) pos = '-1';
-      slide.setAttribute('data-pos', pos);
-    });
-    $$('.carousel-dot', sampleDots).forEach(function (dot, i) {
-      const active = i === sampleIndex;
-      dot.classList.toggle('is-active', active);
-      dot.setAttribute('aria-current', active ? 'true' : 'false');
-    });
-  }
-
-  function moveSample(delta) {
-    sampleIndex = (sampleIndex + delta + sampleCards.length) % sampleCards.length;
-    renderSamples();
-    Sound.next();
-  }
-
-  function buildMarquee() {
-    const star = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5c1.3 8.4 5.1 12.2 13.5 13.5C21.1 17.3 17.3 21.1 16 29.5 14.7 21.1 10.9 17.3 2.5 16 10.9 14.7 14.7 10.9 16 2.5Z"/></svg>';
-    const groupHtml = '<div class="marquee-group">' + MARQUEE_WORDS.map(function (word) {
-      return '<span class="marquee-item">' + esc(word) + star + '</span>';
-    }).join('') + '</div>';
-    marqueeTrack.innerHTML = groupHtml + groupHtml;
-    if (gsap && !reduceMotion) {
-      const loop = gsap.to(marqueeTrack, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
-      const marquee = $('.marquee');
-      marquee.addEventListener('mouseenter', function () { loop.pause(); });
-      marquee.addEventListener('mouseleave', function () { loop.resume(); });
-    }
   }
 
   /* ------------------------------------------------------------------ Timer */
@@ -982,7 +908,6 @@
     timer.running = false;
     timer.remainingMs = timer.totalMs;
     timer.lastTickSec = Math.ceil(timer.totalMs / 1000);
-    if (gameView.hidden) showGameView();
     updateTurnInfo();
     renderScoreboard();
     renderCard();
@@ -1028,6 +953,12 @@
 
   function openSetup(mode) {
     if (mode === 'classic' || mode === 'team') setup.mode = mode;
+    setupDialog.classList.toggle('is-first-run', !state.settings);
+    setupLaunched = false;
+    window.cancelAnimationFrame(timer.raf);
+    timer.running = false;
+    updateTimerUI();
+    updateCardControls();
     renderSetup();
     const selected = modeChoices.find(function (btn) { return btn.dataset.mode === setup.mode; });
     openModal(setupDialog, selected || setupClose);
@@ -1070,8 +1001,8 @@
     timer.running = false;
     timer.lastTickSec = setup.duration;
 
+    setupLaunched = true;
     closeModal(setupDialog);
-    showGameView();
     updateTurnInfo();
     renderScoreboard();
     renderCard();
@@ -1088,54 +1019,30 @@
   }
 
   /* ------------------------------------------------------------------ View switching */
-  function showGameView() {
-    homeScrollY = window.scrollY || window.pageYOffset || 0;
-    homeView.hidden = true;
-    gameView.hidden = false;
-    body.dataset.view = 'game';
-    state.view = 'game';
-    if (homeView.contains(document.activeElement)) brandBtn.focus({ preventScroll: true });
-    syncBodyLock();
-    gameView.scrollTop = 0;
-  }
-
-  function exitToHome() {
-    window.cancelAnimationFrame(timer.raf);
-    timer.running = false;
-    state.finished = true;
-    state.revealing = false;
-    Array.from(document.querySelectorAll('dialog[open]')).forEach(function (dialog) { dialog.close(); });
-    if (gameToast) {
-      if (toastTween) toastTween.kill();
-      gameToast.textContent = '';
-      gameToast.style.opacity = '0';
-    }
-    gameView.hidden = true;
-    homeView.hidden = false;
-    body.dataset.view = 'home';
-    state.view = 'home';
-    syncBodyLock();
-    const previousBehavior = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    window.scrollTo(0, homeScrollY || 0);
-    html.style.scrollBehavior = previousBehavior;
-    window.requestAnimationFrame(function () {
-      if (ScrollTrigger) ScrollTrigger.refresh();
-    });
-  }
-
   function openHow() {
-    if (state.view === 'game' && timer.running) pauseTimer();
+    if (timer.running) pauseTimer();
+    if (anyOpenDialog()) return;
     openModal(howDialog, howClose);
   }
 
   /* ------------------------------------------------------------------ Modal wiring */
-  setupClose.addEventListener('click', function () { closeModal(setupDialog); });
+  setupClose.addEventListener('click', function () { if (state.settings) closeModal(setupDialog); });
   howClose.addEventListener('click', function () { closeModal(howDialog); });
-  [setupDialog, howDialog, quitDialog].forEach(function (dialog) {
+  setupDialog.addEventListener('click', function (event) {
+    if (event.target === setupDialog && state.settings) closeModal(setupDialog);
+  });
+  [howDialog, quitDialog].forEach(function (dialog) {
     dialog.addEventListener('click', function (event) {
       if (event.target === dialog) closeModal(dialog);
     });
+  });
+  setupDialog.addEventListener('cancel', function (event) {
+    if (!state.settings) event.preventDefault();
+  });
+  setupDialog.addEventListener('close', function () {
+    if (!setupLaunched && state.finished && state.settings) {
+      openModal(summaryDialog, playAgainBtn);
+    }
   });
   [roundDialog, summaryDialog].forEach(function (dialog) {
     dialog.addEventListener('cancel', function (event) { event.preventDefault(); });
@@ -1204,48 +1111,24 @@
   changeSetupBtn.addEventListener('click', function () {
     const mode = state.settings ? state.settings.mode : setup.mode;
     closeModal(summaryDialog);
-    exitToHome();
     openSetup(mode);
-  });
-  summaryHomeBtn.addEventListener('click', function () {
-    closeModal(summaryDialog);
-    exitToHome();
   });
 
   quitKeep.addEventListener('click', function () { closeModal(quitDialog); });
   quitLeave.addEventListener('click', function () {
+    const mode = state.settings ? state.settings.mode : setup.mode;
     closeModal(quitDialog);
-    exitToHome();
+    openSetup(mode);
   });
 
   /* ------------------------------------------------------------------ Global controls */
   brandBtn.addEventListener('click', function () {
-    if (body.dataset.view !== 'game') {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-      return;
-    }
-    if (summaryDialog.open) {
-      closeModal(summaryDialog);
-      exitToHome();
-      return;
-    }
-    if (roundDialog.open || howDialog.open || quitDialog.open) return;
+    if (anyOpenDialog()) return;
+    if (timer.running) pauseTimer();
+    if (anyOpenDialog()) return;
     openModal(quitDialog, quitKeep);
   });
   howBtn.addEventListener('click', openHow);
-  document.addEventListener('click', function (event) {
-    const opener = event.target.closest('[data-open-setup]');
-    if (opener) {
-      Sound.unlock();
-      openSetup(opener.dataset.openSetup);
-      return;
-    }
-    const howOpener = event.target.closest('[data-open-how]');
-    if (howOpener) {
-      Sound.unlock();
-      openHow();
-    }
-  });
 
   soundBtn.addEventListener('click', function () {
     Sound.toggle();
@@ -1282,16 +1165,6 @@
   });
   document.addEventListener('fullscreenchange', updateFsUI);
   if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
-
-  samplePrev.addEventListener('click', function () { moveSample(-1); });
-  sampleNext.addEventListener('click', function () { moveSample(1); });
-  sampleDots.addEventListener('click', function (event) {
-    const dot = event.target.closest('[data-dot]');
-    if (!dot) return;
-    sampleIndex = Number(dot.dataset.dot);
-    renderSamples();
-    Sound.next();
-  });
 
   timerToggle.addEventListener('click', toggleTimerOrStart);
   timerReset.addEventListener('click', resetTimer);
@@ -1415,79 +1288,16 @@
     });
   }
 
-  /* ------------------------------------------------------------------ Scroll storytelling */
-  function initScrollEffects() {
-    if (!gsap || !ScrollTrigger) return;
-
-    const raw = scrubText.getAttribute('data-text') || scrubText.textContent || '';
-    scrubText.textContent = '';
-    scrubText.setAttribute('aria-label', raw);
-    raw.trim().split(/\s+/).forEach(function (word, i) {
-      if (i > 0) scrubText.appendChild(document.createTextNode(' '));
-      const span = document.createElement('span');
-      span.className = 'scrub-word';
-      span.setAttribute('aria-hidden', 'true');
-      span.textContent = word;
-      scrubText.appendChild(span);
-    });
-
-    if (reduceMotion) return;
-
-    gsap.set('.scrub-word', { opacity: 0.12 });
-    gsap.to('.scrub-word', {
-      opacity: 1,
-      ease: 'none',
-      stagger: 0.12,
-      scrollTrigger: {
-        trigger: scrubText,
-        start: 'top 80%',
-        end: 'bottom 55%',
-        scrub: 0.5,
-        invalidateOnRefresh: true
-      }
-    });
-
-    $$('[data-media]').forEach(function (frame) {
-      const shade = $('.media-shade', frame);
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: frame,
-          start: 'top 94%',
-          end: 'bottom 6%',
-          scrub: 0.5,
-          invalidateOnRefresh: true
-        }
-      });
-      tl.fromTo(frame, { scale: 0.8, opacity: 1 }, { scale: 1, ease: 'power1.out', duration: 0.46 })
-        .fromTo(shade, { opacity: 0.35 }, { opacity: 0.72, ease: 'none', duration: 0.25 }, 0.18)
-        .to(shade, { opacity: 1, ease: 'power1.in', duration: 0.24 }, 0.72)
-        .to(frame, { opacity: 0.2, ease: 'power1.in', duration: 0.28 }, 0.72);
-    });
-
-    window.requestAnimationFrame(function () { ScrollTrigger.refresh(); });
-  }
-
   /* ------------------------------------------------------------------ Init */
   function init() {
     if (gsap) gsap.defaults({ overwrite: 'auto' });
-    buildSamples();
-    buildMarquee();
     initSnow();
-    initScrollEffects();
     updateSoundUI();
     updateFsUI();
     ringProgress.style.strokeDasharray = String(RING);
     ringProgress.style.strokeDashoffset = '0';
     updateTimerUI();
-    syncBodyLock();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        if (ScrollTrigger) ScrollTrigger.refresh();
-      }).catch(function () {});
-    }
-    window.addEventListener('load', function () {
-      if (ScrollTrigger) ScrollTrigger.refresh();
-    });
+    openSetup('classic');
   }
 
   init();

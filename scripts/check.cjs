@@ -35,7 +35,7 @@ const jsIds = [...js.matchAll(/\$\('#([^']+)'\)/g)].map(m => m[1]);
 const missing = [...new Set(jsIds.filter(id => !idSet.has(id)))];
 if (missing.length) problems.push(`JS references missing HTML IDs: ${missing.join(', ')}`);
 
-const required = ['setupDialog', 'roundDialog', 'summaryDialog', 'quitDialog', 'howDialog', 'homeView', 'gameView', 'tabooCard', 'timerToggle', 'gotBtn', 'tabooBtn', 'prevBtn', 'nextBtn'];
+const required = ['setupDialog', 'roundDialog', 'summaryDialog', 'quitDialog', 'howDialog', 'gameView', 'tabooCard', 'timerToggle', 'gotBtn', 'tabooBtn', 'prevBtn', 'nextBtn'];
 for (const id of required) if (!idSet.has(id)) problems.push(`Missing required ID: ${id}`);
 
 console.log(`Cards: ${cards.length}`);

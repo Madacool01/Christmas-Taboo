@@ -22,14 +22,10 @@ replacements = {
     "__CSS__": css,
     "__JS__": js,
     "__GSAP__": (ASSETS / "gsap.min.js").read_text(encoding="utf-8"),
-    "__SCROLLTRIGGER__": (ASSETS / "ScrollTrigger.min.js").read_text(encoding="utf-8"),
     "__FONT_400__": b64(ASSETS / "fonts" / "satoshi-400.woff2"),
     "__FONT_500__": b64(ASSETS / "fonts" / "satoshi-500.woff2"),
     "__FONT_700__": b64(ASSETS / "fonts" / "satoshi-700.woff2"),
     "__FONT_900__": b64(ASSETS / "fonts" / "satoshi-900.woff2"),
-    "__IMG_ALPINE__": data_uri(ASSETS / "alpine.webp", "image/webp"),
-    "__IMG_TABLE__": data_uri(ASSETS / "table.webp", "image/webp"),
-    "__IMG_SKI__": data_uri(ASSETS / "ski.webp", "image/webp"),
 }
 
 for key, value in replacements.items():
