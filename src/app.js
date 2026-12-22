@@ -54,7 +54,7 @@
     { w: 'Angel', f: ['wings', 'halo', 'heaven', 'Gabriel'] },
     { w: 'Star', f: ['sky', 'shine', 'Bethlehem', 'wise men'] },
     { w: 'Manger', f: ['baby', 'hay', 'stable', 'animals'] },
-    { w: 'Sparkler', f: ['fire', 'stick', 'hand', 'New Year'] },
+    { w: 'Snow', f: ['white', 'cold', 'winter', 'fall'] },
     { w: 'Christmas party', f: ['friends', 'music', 'food', 'celebrate'] },
     { w: 'January', f: ['month', 'New Year', 'cold', 'first'] },
     { w: 'Wish list', f: ['Santa', 'paper', 'write', 'toys'] },
